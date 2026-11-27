@@ -1,0 +1,901 @@
+{
+ "meta": {
+  "base": 10,
+  "start": "2017-05-01",
+  "last_checked": "2026-11-27",
+  "pillars": {
+   "T": [
+    "Technology",
+    35
+   ],
+   "R": [
+    "Regulatory & spectrum",
+    30
+   ],
+   "F": [
+    "Financing",
+    30
+   ],
+   "C": [
+    "Constellation build-out",
+    75
+   ],
+   "M": [
+    "MNO deals",
+    25
+   ],
+   "D": [
+    "Demand & revenue",
+    40
+   ]
+  },
+  "rubric": {
+   "+8 to +10": "transformational: core technology proven in orbit, multi-satellite launch success, landmark regulatory grant, commercial service launch",
+   "+5 to +7": "major: definitive carrier agreement, large non-dilutive funding, satellite unfolding, big regulatory step",
+   "+2 to +4": "moderate: test milestone, government award, spectrum right, firm launch date, carrier letter of intent",
+   "+1": "minor: MOU, small partnership, shipment, patent grant, experimental license",
+   "-2 to -4": "minor setback: short slip, competitor gain, small revenue miss, convertible notes under ~$750M, small share sale",
+   "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
+   "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
+  },
+  "last_note": "Vodafone/AST Málaga Earth-space station activated; BlueBirds 14-16 still without a confirmed launch date"
+ },
+ "events": [
+  {
+   "date": "2017-05-01",
+   "pillar": "T",
+   "pts": 2,
+   "title": "AST & Science founded in Midland, TX by Abel Avellan",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2018-06-01",
+   "pillar": "C",
+   "pts": 2,
+   "title": "Takes majority stake in NanoAvionics (in-house smallsat bus)",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2019-04-01",
+   "pillar": "T",
+   "pts": 4,
+   "title": "BlueWalker 1 test satellite launched on ISRO PSLV — validates LEO-to-phone architecture (latency/Doppler)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2020-03-03",
+   "pillar": "F",
+   "pts": 6,
+   "title": "$110M Series B led by Vodafone with Rakuten, American Tower, Samsung",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2020-04-13",
+   "pillar": "R",
+   "pts": 1,
+   "title": "Files FCC request for U.S. market access",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2020-10-28",
+   "pillar": "R",
+   "pts": -2,
+   "title": "Narrows FCC petition to V-band only — terrestrial-spectrum approval path deferred",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2020-12-16",
+   "pillar": "F",
+   "pts": 5,
+   "title": "SPAC merger with New Providence announced (~$462M gross)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2021-04-07",
+   "pillar": "F",
+   "pts": 4,
+   "title": "Business combination closes; ASTS lists on Nasdaq",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2021-08-16",
+   "pillar": "C",
+   "pts": -4,
+   "title": "BlueWalker 3 launch slips from 2021 into 2022",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2022-08-25",
+   "pillar": "D",
+   "pts": -4,
+   "title": "Competitor: SpaceX + T-Mobile announce direct-to-cell service",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2022-09-06",
+   "pillar": "D",
+   "pts": 1,
+   "title": "Apple iPhone 14 satellite SOS validates consumer D2D demand",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2022-09-10",
+   "pillar": "C",
+   "pts": 6,
+   "title": "BlueWalker 3 launched on Falcon 9",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2022-09-30",
+   "pillar": "F",
+   "pts": 1,
+   "title": "NanoAvionics stake sold to Kongsberg (non-dilutive cash)",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2022-11-14",
+   "pillar": "T",
+   "pts": 7,
+   "title": "BlueWalker 3's 693 sq ft array unfolds in orbit — largest commercial array in LEO",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2022-11-30",
+   "pillar": "F",
+   "pts": -4,
+   "title": "Dilution: $75M marketed secondary stock sale",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2022-12-15",
+   "pillar": "R",
+   "pts": 1,
+   "title": "NASA Space Act Agreement on spaceflight safety",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-03-06",
+   "pillar": "D",
+   "pts": 2,
+   "title": "Collaboration with prime contractor Fairwinds for military business",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-04-12",
+   "pillar": "R",
+   "pts": 3,
+   "title": "FCC opens SCS (Supplemental Coverage from Space) rulemaking",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-04-25",
+   "pillar": "T",
+   "pts": 8,
+   "title": "First-ever space-based voice call to an unmodified phone (Midland to Rakuten, Japan)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-06-21",
+   "pillar": "T",
+   "pts": 4,
+   "title": "First space-based 4G download ~10 Mbps to everyday phone",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-06-27",
+   "pillar": "F",
+   "pts": -6,
+   "title": "Dilution: $100M common stock sale at distressed pricing",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-07-17",
+   "pillar": "R",
+   "pts": 2,
+   "title": "AT&T spectrum lease waiver filed with FCC",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-09-19",
+   "pillar": "T",
+   "pts": 5,
+   "title": "First 5G broadband connection from space (~14 Mbps)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2023-11-14",
+   "pillar": "C",
+   "pts": -6,
+   "title": "Block 1 BlueBirds slip from late-2023 target into 2024",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2024-01-18",
+   "pillar": "M",
+   "pts": 4,
+   "title": "Google, AT&T and Vodafone take strategic stakes ($206.5M), validating partner-led model",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-01-18",
+   "pillar": "F",
+   "pts": -4,
+   "title": "Dilution: new shares issued to Google, AT&T, Vodafone in strategic round",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-02-08",
+   "pillar": "D",
+   "pts": 2,
+   "title": "U.S. Government contract award",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-03-14",
+   "pillar": "R",
+   "pts": 5,
+   "title": "FCC adopts SCS rules incl. ASTS's requested bands",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-03-27",
+   "pillar": "T",
+   "pts": 3,
+   "title": "Block 2 ASIC enters tape-out with TSMC",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-04-01",
+   "pillar": "C",
+   "pts": -4,
+   "title": "Block 1 ship date slips again to mid-2024",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2024-05-15",
+   "pillar": "M",
+   "pts": 7,
+   "title": "Definitive commercial agreement with AT&T through 2030",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-05-29",
+   "pillar": "M",
+   "pts": 5,
+   "title": "Verizon $100M strategic commitment + commercial MOU",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-06-14",
+   "pillar": "T",
+   "pts": 2,
+   "title": "21 Mbps achieved on BlueWalker 3",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-07-25",
+   "pillar": "C",
+   "pts": 3,
+   "title": "Block 1 builds complete; ship first week of August",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-08-02",
+   "pillar": "R",
+   "pts": 2,
+   "title": "FCC grants V-band backhaul access for Block 1",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-08-15",
+   "pillar": "C",
+   "pts": 1,
+   "title": "Block 2 production accelerated",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-09-05",
+   "pillar": "F",
+   "pts": -6,
+   "title": "Dilution: $400M at-the-market equity program launched",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-09-12",
+   "pillar": "C",
+   "pts": 9,
+   "title": "Block 1: first 5 commercial BlueBirds launched on Falcon 9",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-10-02",
+   "pillar": "F",
+   "pts": -4,
+   "title": "Dilution: warrant redemption issues shares for $153.6M",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-10-04",
+   "pillar": "T",
+   "pts": 3,
+   "title": "First Block 1 BlueBird unfolds",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-10-23",
+   "pillar": "D",
+   "pts": 2,
+   "title": "Named U.S. government prime contractor; selected for HALO program",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-10-25",
+   "pillar": "T",
+   "pts": 4,
+   "title": "All five Block 1 BlueBirds unfolded",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-11-14",
+   "pillar": "C",
+   "pts": 4,
+   "title": "Multi-launch agreement (ISRO, SpaceX, Blue Origin) for ~60 satellites",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2024-12-09",
+   "pillar": "M",
+   "pts": 5,
+   "title": "10-year definitive agreement with Vodafone",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-01-22",
+   "pillar": "F",
+   "pts": -4,
+   "title": "Dilution risk: $460M convertible notes due 2032",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-01-23",
+   "pillar": "R",
+   "pts": 2,
+   "title": "FCC STA for fronthaul testing on AT&T spectrum",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-01-29",
+   "pillar": "T",
+   "pts": 2,
+   "title": "Vodafone completes first video call via BlueBirds",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-01-30",
+   "pillar": "R",
+   "pts": 2,
+   "title": "FCC test approvals for Verizon/AT&T spectrum",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-02-24",
+   "pillar": "T",
+   "pts": 3,
+   "title": "AT&T and Verizon complete first video calls via BlueBirds",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-02-26",
+   "pillar": "D",
+   "pts": 2,
+   "title": "$43M U.S. Space Development Agency contract",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-03-02",
+   "pillar": "M",
+   "pts": 3,
+   "title": "Vodafone + ASTS form European SatCo joint venture",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-04-15",
+   "pillar": "R",
+   "pts": 2,
+   "title": "FCC authorization to test on FirstNet Band 14",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-04-23",
+   "pillar": "T",
+   "pts": 2,
+   "title": "Rakuten + ASTS: Japan's first space video call",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-05-12",
+   "pillar": "C",
+   "pts": -6,
+   "title": "First Block 2 launch slips from early 2025 toward late 2025",
+   "source": "",
+   "approx": true
+  },
+  {
+   "date": "2025-05-28",
+   "pillar": "D",
+   "pts": 1,
+   "title": "Partnership with Singapore DSTA",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-06-12",
+   "pillar": "T",
+   "pts": 4,
+   "title": "Custom ASIC chip completed",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-06-13",
+   "pillar": "R",
+   "pts": 5,
+   "title": "Ligado settlement advances — path to ~45 MHz L-band spectrum",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-06-26",
+   "pillar": "D",
+   "pts": 1,
+   "title": "Tactical NTN capabilities demonstrated to U.S. military",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-07-11",
+   "pillar": "R",
+   "pts": 2,
+   "title": "FCC approves first Block 2 satellite (FM-1)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-07-24",
+   "pillar": "D",
+   "pts": -4,
+   "title": "Competitor: T-Mobile T-Satellite (Starlink) goes commercial",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-07-25",
+   "pillar": "F",
+   "pts": -4,
+   "title": "Dilution risk: $575M 2.375% convertible notes",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-08-06",
+   "pillar": "R",
+   "pts": 2,
+   "title": "ITU priority rights acquired from Eliosat (S-band)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-08-29",
+   "pillar": "R",
+   "pts": 2,
+   "title": "FCC approves next 20 Block 2 satellites for TT&C",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-09-08",
+   "pillar": "D",
+   "pts": -6,
+   "title": "Competitor: SpaceX buys EchoStar AWS-4/H-block spectrum (~$17B)",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-09-28",
+   "pillar": "R",
+   "pts": 2,
+   "title": "Ligado bankruptcy confirmation order submitted",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-10-02",
+   "pillar": "T",
+   "pts": 2,
+   "title": "First 4G VoLTE call, broadband and video with Bell Canada",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-10-08",
+   "pillar": "M",
+   "pts": 6,
+   "title": "Verizon signs definitive commercial agreement",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-10-08",
+   "pillar": "F",
+   "pts": -8,
+   "title": "Dilution: $800M ATM filed; ~$706M of shares sold in Q4 2025",
+   "source": "https://www.alpha-sense.com/earnings/asts",
+   "approx": false
+  },
+  {
+   "date": "2025-10-21",
+   "pillar": "F",
+   "pts": -6,
+   "title": "Dilution risk: $1.15B 2.00% convertible notes due 2036",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-10-29",
+   "pillar": "M",
+   "pts": 6,
+   "title": "10-year stc (Saudi Telecom) deal with $175M prepayment",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-11-06",
+   "pillar": "M",
+   "pts": 2,
+   "title": "Vodafone + ASTS announce EU constellation based in Germany",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-12-08",
+   "pillar": "R",
+   "pts": 1,
+   "title": "Ligado L-band FCC application filed",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2025-12-23",
+   "pillar": "C",
+   "pts": 7,
+   "title": "BlueBird 6 (first Block 2, 2,400 sq ft) launched on ISRO LVM3",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2026-01-02",
+   "pillar": "M",
+   "pts": 2,
+   "title": "FirstNet confirms AST satellite layer for first responders; West Texas agencies connected via BlueBirds",
+   "source": "https://www.fierce-network.com/wireless/satellite-will-fill-gaps-atts-firstnet-emergency-network",
+   "approx": true
+  },
+  {
+   "date": "2026-01-15",
+   "pillar": "D",
+   "pts": 2,
+   "title": "Included in Missile Defense Agency SHIELD Tranche 3",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2026-02-11",
+   "pillar": "T",
+   "pts": 7,
+   "title": "BlueBird 6 unfolds — largest commercial array ever deployed in LEO",
+   "source": "https://www.businesswire.com/news/home/20260302364918/en",
+   "approx": false
+  },
+  {
+   "date": "2026-02-18",
+   "pillar": "F",
+   "pts": -6,
+   "title": "Dilution risk: $1.075B convertible notes",
+   "source": "https://www.businesswire.com/news/home/20260302364918/en",
+   "approx": true
+  },
+  {
+   "date": "2026-02-23",
+   "pillar": "D",
+   "pts": 3,
+   "title": "$30M SDA HALO Europa prime contract — first award for AST SpaceMobile USA defense subsidiary",
+   "source": "https://www.businesswire.com/news/home/20260222381971/en/AST-SpaceMobile-Awarded-30-Million-Prime-Contract-by-U.S.-Space-Development-Agency-for-HALO-Europa-Program",
+   "approx": false
+  },
+  {
+   "date": "2026-03-02",
+   "pillar": "D",
+   "pts": 4,
+   "title": "FY25: first revenue year ($70.9M); $1.2B contracted commitments",
+   "source": "https://www.businesswire.com/news/home/20260302364918/en",
+   "approx": false
+  },
+  {
+   "date": "2026-03-02",
+   "pillar": "D",
+   "pts": -4,
+   "title": "Competitor: Deutsche Telekom picks Starlink Mobile for D2C across 10 European countries",
+   "source": "https://heise.de/-11196048",
+   "approx": false
+  },
+  {
+   "date": "2026-03-26",
+   "pillar": "R",
+   "pts": 2,
+   "title": "ITU filing expands planned constellation from 243 to 543 satellites (new orbital shells)",
+   "source": "https://www.advanced-television.com/2026/03/26/ast-spacemobile-seeks-to-double-fleet-size/",
+   "approx": false
+  },
+  {
+   "date": "2026-04-19",
+   "pillar": "C",
+   "pts": -16,
+   "title": "BlueBird 7 lost — New Glenn upper stage left it in too-low orbit; deorbited",
+   "source": "https://www.space.com/space-exploration/launches-spacecraft/blue-origins-huge-new-glenn-rocket-grounded-after-launch-mishap",
+   "approx": false
+  },
+  {
+   "date": "2026-04-21",
+   "pillar": "R",
+   "pts": 10,
+   "title": "FCC grants commercial SCS authority: 248 satellites on AT&T, Verizon, FirstNet spectrum",
+   "source": "https://www.satellitetoday.com/connectivity/2026/04/22/fcc-grants-ast-spacemobile-commercial-authorization-for-direct-to-device-service/",
+   "approx": false
+  },
+  {
+   "date": "2026-05-11",
+   "pillar": "T",
+   "pts": 3,
+   "title": "Q1: 98.9 Mbps peak speed from in-orbit BlueBird",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001780312/000119312526216946/asts-ex99_1.htm",
+   "approx": false
+  },
+  {
+   "date": "2026-06-17",
+   "pillar": "C",
+   "pts": 7,
+   "title": "BlueBirds 8, 9, 10 launched on Falcon 9",
+   "source": "https://finance.yahoo.com/sectors/technology/articles/ast-spacemobile-announces-launch-date-110000549.html",
+   "approx": false
+  },
+  {
+   "date": "2026-07-15",
+   "pillar": "F",
+   "pts": -6,
+   "title": "Dilution risk: $1.15B 1.625% convertible notes (conv. ~$149)",
+   "source": "https://www.01net.it/ast-spacemobile-provides-business-update-and-second-quarter-2026-results/",
+   "approx": true
+  },
+  {
+   "date": "2026-08-05",
+   "pillar": "C",
+   "pts": 7,
+   "title": "BlueBirds 11, 12, 13 launched — 6 spacecraft in 50 days, 13 in orbit",
+   "source": "https://spaceflightnow.com/2026/08/05/live-coverage-spacex-to-launch-3-ast-spacemobile-bluebird-satellites-on-falcon-9-rocket-from-cape-canaveral/",
+   "approx": false
+  },
+  {
+   "date": "2026-08-10",
+   "pillar": "M",
+   "pts": 3,
+   "title": "Q2: 60+ MNO partners (3B subs), backlog ~$1.3B, revenue $31.5M",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001780312/000119312526342540/asts-ex99_1.htm",
+   "approx": false
+  },
+  {
+   "date": "2026-08-10",
+   "pillar": "C",
+   "pts": -8,
+   "title": "45-satellite target slips from end-2026 to early 2027",
+   "source": "https://quartr.com/events/ast-spacemobile-asts-q2-2026_3YGj0Ert",
+   "approx": false
+  },
+  {
+   "date": "2026-08-10",
+   "pillar": "D",
+   "pts": -4,
+   "title": "Full commercial service pushed to 2027 (beta only in 2026)",
+   "source": "https://quartr.com/events/ast-spacemobile-asts-q2-2026_3YGj0Ert",
+   "approx": false
+  },
+  {
+   "date": "2026-09-15",
+   "pillar": "C",
+   "pts": 1,
+   "title": "BlueBirds 14-16 shipped to Cape Canaveral",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_2.htm",
+   "approx": true
+  },
+  {
+   "date": "2026-10-06",
+   "pillar": "D",
+   "pts": -4,
+   "title": "Competitor: FCC authorizes SpaceX 15,000-satellite direct-to-device system",
+   "source": "https://blockspace.media/insight/spacex-buys-spectrum-starlink-mobile-carrier/",
+   "approx": false
+  },
+  {
+   "date": "2026-10-08",
+   "pillar": "D",
+   "pts": -6,
+   "title": "Competitor: SpaceX agrees to buy Grain's nationwide 800 MHz low-band spectrum (AST was also reported interested)",
+   "source": "https://www.lightreading.com/satellite/spacex-grain-s-lowband-spectrum-is-our-ticket-to-becoming-major-mobile-carrier-",
+   "approx": false
+  },
+  {
+   "date": "2026-10-19",
+   "pillar": "M",
+   "pts": 4,
+   "title": "Deutsche Telekom, Orange, Telefónica, Vodafone sign LOI with AST for joint EU MSS spectrum bid; testing in 8 countries",
+   "source": "https://tech-insider.org/ast-spacemobile-bluebird-satellites-europe-2026/",
+   "approx": false
+  },
+  {
+   "date": "2026-10-20",
+   "pillar": "D",
+   "pts": 2,
+   "title": "Initial intermittent coverage targeted before YE 2026 in US, Canada, Japan, UK, Saudi Arabia",
+   "source": "https://www.lightreading.com/satellite/ast-spacemobile-says-limited-coverage-coming-soon-in-us-and-beyond",
+   "approx": false
+  },
+  {
+   "date": "2026-10-21",
+   "pillar": "C",
+   "pts": -4,
+   "title": "SpaceX 6-week Florida Falcon 9 pause; BlueBirds 14-16 (shipped Sept) still waiting for a launch date",
+   "source": "https://tech-insider.org/spacex-pauses-florida-falcon-9-six-weeks-starship-2026/",
+   "approx": false
+  },
+  {
+   "date": "2026-10-26",
+   "pillar": "R",
+   "pts": 3,
+   "title": "Brazil Anatel authorizes 30 MHz S-band + 700 MHz secondary use",
+   "source": "https://beinsure.com/news/ast-spacemobile-asts-stock-forecast-target-faces-launch-risks/",
+   "approx": false
+  },
+  {
+   "date": "2026-11-02",
+   "pillar": "T",
+   "pts": 4,
+   "title": "AT&T/Ericsson/Nokia: first ground-to-satellite network handoff",
+   "source": "https://www.marketscreener.com/news/ast-spacemobile-provides-business-update-and-third-quarter-2026-results-ce785fd3d18cf025",
+   "approx": false
+  },
+  {
+   "date": "2026-11-06",
+   "pillar": "C",
+   "pts": 4,
+   "title": "Blacklift in-house reusable rocket; launch deals cover 100+ BlueBirds for 2027-28",
+   "source": "https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut",
+   "approx": false
+  },
+  {
+   "date": "2026-11-06",
+   "pillar": "F",
+   "pts": -4,
+   "title": "Blacklift adds multi-year capex and execution risk",
+   "source": "",
+   "approx": false
+  },
+  {
+   "date": "2026-11-09",
+   "pillar": "F",
+   "pts": 6,
+   "title": "Rakuten AST JV wins ~$1B non-dilutive Japan MIC (J-LEO) funding",
+   "source": "https://lightreading.com/satellite/rakuten-and-ast-form-d2d-joint-venture-in-japan",
+   "approx": false
+  },
+  {
+   "date": "2026-11-09",
+   "pillar": "C",
+   "pts": 3,
+   "title": "U.S. DPAS priority rating for launches; BB 17-25 shipping for Q1 2027",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_2.htm",
+   "approx": false
+  },
+  {
+   "date": "2026-11-09",
+   "pillar": "D",
+   "pts": 3,
+   "title": "~$100M U.S. Space Force SB-AMTI contract (16 gov awards to date)",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_2.htm",
+   "approx": false
+  },
+  {
+   "date": "2026-11-09",
+   "pillar": "D",
+   "pts": -2,
+   "title": "Q3 revenue $42.3M misses ~$46M consensus",
+   "source": "https://www.gurufocus.com/news/9186263/ast-spacemobile-inc-reports-q3-2026-loss-of-044-per-share-on-revenue-of-423-million-missing-estimates",
+   "approx": false
+  },
+  {
+   "date": "2026-11-09",
+   "pillar": "C",
+   "pts": -6,
+   "title": "45-satellite continuous-coverage target slips again, from early 2027 to mid-2027",
+   "source": "https://lightreading.com/satellite/ast-spacemobile-d2d-satellite-launch-target-slips-again",
+   "approx": false
+  },
+  {
+   "date": "2026-11-17",
+   "pillar": "F",
+   "pts": -5,
+   "title": "Dilution: 10M Class A shares (~$286M) issued to Firefly as Blacklift engine license consideration",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001780312/000149315226052716/form424b5.htm",
+   "approx": false
+  },
+  {
+   "date": "2026-11-25",
+   "pillar": "T",
+   "pts": 1,
+   "title": "Vodafone and AST activate Earth-space station at Málaga Satellite Centre; 700 MHz test authorization in Spain",
+   "source": "https://iot-now.com/2026/11/25/159514-vodafone-ast-spacemobile-earth-space-station-malaga",
+   "approx": false
+  }
+ ]
+}

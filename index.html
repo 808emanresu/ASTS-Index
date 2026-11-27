@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTS Progress Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading terminal, calm and exact
+   IDEA: a ticker for business progress, read like any stock chart
+   PICTURE: full-width candlestick chart with volume, events on hover
+   COLOUR and TYPE: graphite ground, market green/red, IBM Plex
+   LAYOUT: quote header, chart, pillar gauges, event tape, method */
+:root{color-scheme:dark;--bg:#111417;--panel:#171b1f;--line:#262c33;--ink:#e6e9ec;--mute:#8b949e;--up:#26a69a;--dn:#ef5350;--acc:#4f9cf9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px)}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between}
+.sym{font-weight:700;font-size:15px;color:var(--mute)}
+.sym b{color:var(--ink);font-size:20px;margin-right:8px}
+.quote{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.last{font-size:clamp(34px,6vw,48px);font-weight:600;line-height:1.05}
+.chg{font-size:17px}
+.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mute)}
+.stats{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.stats span b{display:block;color:var(--ink);font-size:15px;font-weight:500}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.bar .sep{width:1px;height:24px;background:var(--line);margin:0 6px}
+button{font:500 13px "IBM Plex Sans",sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{color:var(--ink);background:#232a31;border-color:#3a434d}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.legend{font-size:12px;color:var(--mute);margin-left:auto}
+.chartbox{position:relative;height:clamp(340px,56vh,560px);border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+#chart{position:absolute;inset:0}
+.hover{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--panel);padding:10px 14px;min-height:64px;font-size:13px;margin-top:-6px;padding-top:14px}
+.hover .when{color:var(--mute);margin-bottom:4px}
+.hover ul{margin:0;padding:0;list-style:none}
+.hover li{display:flex;gap:10px;padding:2px 0}
+.hover li .num{width:3.2em;text-align:right;flex:none}
+h2{font-size:18px;font-weight:600;margin:34px 0 4px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px 36px;margin:20px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;color:#c9d1d9}
+.intro h3{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink)}
+.intro p{margin:0 0 8px}.intro ul{margin:0;padding-left:18px}.intro li{margin:3px 0}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 28px}
+.pl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13px}
+.track{height:10px;border-radius:5px;background:#232a31;overflow:hidden}
+.fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#1f6f68,var(--up))}
+.overall{font-size:13px;color:var(--mute);margin-top:12px}
+.overall b{color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input,select{font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 10px}
+input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid #1e2328;padding:7px 8px;vertical-align:top}
+td.r,th.r{text-align:right}
+td a{color:var(--acc);text-decoration:none}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#232a31;color:var(--mute);white-space:nowrap}
+.tape{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tape thead th{position:sticky;top:0;background:var(--bg)}
+details{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:14px}
+details summary{color:var(--ink);cursor:pointer;font-weight:600}
+details li{margin:4px 0}
+.foot{font-size:12px;color:var(--mute);margin-top:20px}
+.err{padding:40px;color:var(--dn)}
+@media(max-width:600px){.legend{display:none}table{font-size:12.5px}.hide-s{display:none}.pl{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="sym"><b>ASTS·PI</b>AST SpaceMobile — Business Progress Index</div>
+      <div class="quote"><span class="last num" id="last">—</span><span class="chg num" id="chg"></span></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="intro" aria-label="About this index">
+    <div>
+      <h3>What this is</h3>
+      <p>A stock-style chart of AST SpaceMobile's <b>actual business progress</b>, not its share price. Instead of trades, each candle is built from real-world events: satellites launched or lost, regulatory approvals, carrier contracts, government awards, delays, competitor moves and capital raises. Quiet days with no qualifying news stay flat, so the line only moves when the business does.</p>
+    </div>
+    <div>
+      <h3>How it's scored</h3>
+      <ul>
+        <li>The index started at 10 when the company was founded in May 2017.</li>
+        <li>Each verified event gets a score: <b>+1 to +10</b> for progress, and <b>−2 to −20</b> for setbacks such as delays, failures, misses, competitor gains and share dilution. The full scale is in “How the index works” at the bottom.</li>
+        <li>The index moves by that score on the day the news became public. Candle wicks show that period's gains and setbacks separately.</li>
+        <li>Share price, analyst targets, opinion and social media posts never move the index on their own.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="bar" role="toolbar" aria-label="Chart controls">
+    <button data-tf="D">1D</button><button data-tf="W" aria-pressed="true">1W</button><button data-tf="M">1M</button>
+    <span class="sep"></span>
+    <button data-rg="365">1Y</button><button data-rg="1095">3Y</button><button data-rg="all" aria-pressed="true">All</button>
+    <span class="legend">Candle = net progress points · Volume = total points of news</span>
+  </div>
+  <div class="chartbox"><div id="chart"></div></div>
+  <div class="hover" id="hover"><div class="when">Hover or tap a candle to see the events behind it.</div></div>
+
+  <h2>De-risking by pillar</h2>
+  <p class="sub">Six hurdles any direct-to-phone satellite network has to clear. Each fills toward 100% as net points build up; setbacks pull it back, and a red figure means setbacks currently outweigh progress.</p>
+  <div class="pillars" id="pillars"></div>
+  <div class="overall" id="overall"></div>
+
+  <h2>Event tape</h2>
+  <p class="sub" id="tapesub"></p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search events" aria-label="Search events">
+    <select id="pf" aria-label="Filter by pillar"><option value="">All pillars</option></select>
+    <select id="sf" aria-label="Filter by sign"><option value="">Gains and setbacks</option><option value="+">Gains only</option><option value="-">Setbacks only</option></select>
+  </div>
+  <div class="tape"><table>
+    <thead><tr><th>Date</th><th class="r">Pts</th><th>Event</th><th class="hide-s">Pillar</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <details>
+    <summary>How the index works</summary>
+    <ul>
+      <li>Starts at <b>10.00</b> on the May 2017 founding. Every verified event that shows real business progress or regression gets a score on the scale below, and the index moves by that many points on that day.</li>
+      <li>Days with no qualifying news produce a flat candle (open = close). A daily check runs every morning before 9am ET; the chart extends to the last check date.</li>
+      <li>After the 2021 listing, capital raises (share sales, at-the-market programs, warrant exercises, convertible notes) count as setbacks because they dilute existing shareholders. Non-dilutive money, such as government grants and customer prepayments, counts as progress.</li>
+      <li>Daily candle: open = prior close; close = open + net points; high = open + all gains; low = open + all setbacks. Weekly and monthly candles aggregate the days.</li>
+      <li>Pillar gauge = 100 × (1 − e<sup>−net/k</sup>), shown as a red net-point figure instead of a percentage when setbacks outweigh gains (e.g. Financing, where dilution outweighs the money raised), with k set per pillar to reflect how much evidence that hurdle needs (constellation needs the most).</li>
+      <li>Share price, analyst targets, short reports, lawsuits, opinion and social media posts are excluded; events are confirmed against company releases, regulatory filings or established news outlets before they are scored. Competitor moves count only when they change ASTS's competitive position.</li>
+      <li>Dates marked ≈ are approximate (month known, day estimated).</li>
+    </ul>
+    <p><b>Scoring rubric</b></p>
+    <ul id="rubric"></ul>
+  </details>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toFixed(2);
+const DAY=864e5;
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const parse=s=>Date.parse(s+'T00:00:00Z');
+let state={tf:'W',rg:'all'};
+try{const s=JSON.parse(localStorage.getItem('astspi')||'null');if(s)state=Object.assign(state,s)}catch(e){}
+
+fetch('events.json',{cache:'no-store'}).then(r=>r.json()).then(init).catch(e=>{$('chart').innerHTML='<div class="err">Could not load events.json</div>'});
+
+function init(data){
+  const M=data.meta, EV=data.events.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const P=M.pillars;
+  const W=e=>e.pts;const sg=v=>(v>0?'+':'')+(Number.isInteger(v)?v:v.toFixed(1));
+  const byDay={};EV.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
+  // daily candles
+  const days=[];let close=M.base;
+  const end=parse(M.last_checked);
+  for(let t=parse(M.start);t<=end;t+=DAY){
+    const d=iso(t),es=byDay[d]||[];
+    const pos=es.reduce((s,e)=>s+Math.max(0,W(e)),0),neg=es.reduce((s,e)=>s+Math.min(0,W(e)),0);
+    const open=close;close=open+pos+neg;
+    days.push({time:d,open,high:open+pos,low:open+neg,close,vol:pos-neg,ev:es});
+  }
+  const keyOf={D:d=>d.time,W:d=>{const t=parse(d.time),wd=(new Date(t).getUTCDay()+6)%7;return iso(t-wd*DAY)},M:d=>d.time.slice(0,8)+'01'};
+  function agg(tf){
+    if(tf==='D')return days;
+    const out=[],k=keyOf[tf];let cur=null;
+    for(const d of days){const key=k(d);
+      if(!cur||cur.time!==key){cur={time:key,open:d.open,high:d.high,low:d.low,close:d.close,vol:0,ev:[]};out.push(cur)}
+      cur.high=Math.max(cur.high,d.high);cur.low=Math.min(cur.low,d.low);cur.close=d.close;cur.vol+=d.vol;cur.ev.push(...d.ev)}
+    return out;
+  }
+  // header
+  const last=days[days.length-1];
+  const ago=n=>days[Math.max(0,days.length-1-n)].close;
+  const ytdBase=(days.find(d=>d.time===M.last_checked.slice(0,4)+'-01-01')||days[0]).open;
+  const ch=(a,b)=>{const v=a-b,p=b?v/b*100:0,c=v>0?'up':v<0?'dn':'flat';return `<span class="${c}">${v>=0?'+':''}${fmt(v)} (${v>=0?'+':''}${p.toFixed(1)}%)</span>`};
+  $('last').textContent=fmt(last.close);
+  $('chg').innerHTML=ch(last.close,last.open)+' <span class="flat" style="font-size:13px">today</span>';
+  $('stats').innerHTML=[['1M',ch(last.close,ago(30))],['YTD',ch(last.close,ytdBase)],['1Y',ch(last.close,ago(365))],['All-time high',`<span>${fmt(Math.max(...days.map(d=>d.high)))}</span>`]].map(([k,v])=>`<span>${k}<b class="num">${v}</b></span>`).join('');
+
+  // chart
+  const el=$('chart');
+  const chart=LightweightCharts.createChart(el,{autoSize:true,
+    layout:{background:{type:'solid',color:'#111417'},textColor:'#8b949e',fontFamily:'IBM Plex Sans, sans-serif'},
+    grid:{vertLines:{color:'#1b2025'},horzLines:{color:'#1b2025'}},
+    rightPriceScale:{borderColor:'#262c33',scaleMargins:{top:0.08,bottom:0.22}},
+    timeScale:{borderColor:'#262c33',rightOffset:4},crosshair:{mode:0}});
+  const cs=chart.addCandlestickSeries({upColor:'#26a69a',downColor:'#ef5350',borderUpColor:'#26a69a',borderDownColor:'#ef5350',wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceFormat:{type:'price',precision:2,minMove:0.01}});
+  const vs=chart.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
+  chart.priceScale('vol').applyOptions({scaleMargins:{top:0.82,bottom:0}});
+  let bars=[];
+  function draw(){
+    bars=agg(state.tf);
+    cs.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
+    vs.setData(bars.map(b=>({time:b.time,value:b.vol,color:b.close>=b.open?'rgba(38,166,154,.55)':'rgba(239,83,80,.6)'})));
+    const th=state.rg==='all'?8:6;
+    cs.setMarkers(bars.filter(b=>b.ev.some(e=>Math.abs(W(e))>=th)).map(b=>{const big=b.ev.filter(e=>Math.abs(W(e))>=th).sort((x,y)=>Math.abs(W(y))-Math.abs(W(x)))[0];
+      return big.pts>0?{time:b.time,position:'aboveBar',color:'#26a69a',shape:'arrowDown',text:short(big)}:{time:b.time,position:'belowBar',color:'#ef5350',shape:'arrowUp',text:short(big)}}));
+    if(state.rg==='all')chart.timeScale().fitContent();
+    else chart.timeScale().setVisibleRange({from:iso(end-(+state.rg)*DAY),to:M.last_checked});
+    document.querySelectorAll('[data-tf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tf===state.tf));
+    document.querySelectorAll('[data-rg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rg===state.rg));
+    try{localStorage.setItem('astspi',JSON.stringify(state))}catch(e){}
+  }
+  function short(e){const t=e.title;const m=t.match(/BlueBird[s]? [\d, ]+|BlueWalker \d|Block 1|FCC|AT&T|Verizon|Vodafone|stc|Google|voice call|SpaceX/);return m?m[0].replace(/,? *$/,''):''}
+  document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{state.tf=b.dataset.tf;draw()});
+  document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{state.rg=b.dataset.rg;draw()});
+  draw();
+
+  const pname=k=>P[k]?P[k][0]:k;
+  function showBar(b){
+    if(!b){return}
+    const lab=state.tf==='D'?b.time:state.tf==='W'?'Week of '+b.time:b.time.slice(0,7);
+    const net=b.close-b.open;
+    $('hover').innerHTML=`<div class="when">${lab} · <span class="num">O ${fmt(b.open)} H ${fmt(b.high)} L ${fmt(b.low)} C ${fmt(b.close)}</span> · <span class="num ${net>0?'up':net<0?'dn':'flat'}">${sg(net)}</span></div>`+
+      (b.ev.length?`<ul>${b.ev.map(e=>`<li><span class="num ${e.pts>0?'up':'dn'}">${sg(W(e))}</span><span>${esc(e.title)} <span class="tag">${esc(pname(e.pillar))}</span></span></li>`).join('')}</ul>`:'<div class="flat">No qualifying news — flat.</div>');
+  }
+  const idx={};
+  chart.subscribeCrosshairMove(p=>{if(!p.time)return;const b=bars.find(x=>x.time===(typeof p.time==='string'?p.time:iso(p.time*1000))||x.time===(p.time.year?`${p.time.year}-${String(p.time.month).padStart(2,'0')}-${String(p.time.day).padStart(2,'0')}`:null));showBar(b)});
+  showBar([...bars].reverse().find(b=>b.ev.length));
+
+  // pillars
+  let tot=0;
+  $('pillars').innerHTML=Object.entries(P).map(([k,[name,c]])=>{const s=EV.filter(e=>e.pillar===k).reduce((a,e)=>a+W(e),0);const v=Math.round(100*(1-Math.exp(-Math.max(0,s)/c)));tot+=v;
+    return `<div class="pl"><span>${esc(name)}</span><div class="track" role="meter" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(name)}"><div class="fill" style="width:${v}%"></div></div><span class="num ${s<0?'dn':''}" style="text-align:right" title="net ${sg(s)} pts">${s<0?sg(s):v+'%'}</span></div>`}).join('');
+  $('overall').innerHTML=`Overall de-risked: <b class="num">${Math.round(tot/Object.keys(P).length)}%</b> (simple average of the six pillars)`;
+
+  // tape
+  Object.entries(P).forEach(([k,[n]])=>$('pf').insertAdjacentHTML('beforeend',`<option value="${k}">${esc(n)}</option>`));
+  const isUrl=s=>/^https?:\/\//.test(s);
+  function tape(){
+    const q=$('q').value.toLowerCase(),pf=$('pf').value,sf=$('sf').value;
+    const list=EV.slice().reverse().filter(e=>(!q||e.title.toLowerCase().includes(q))&&(!pf||e.pillar===pf)&&(!sf||(sf==='+'?e.pts>0:e.pts<0)));
+    $('rows').innerHTML=list.map(e=>`<tr><td class="num">${e.approx?'≈':''}${e.date}</td><td class="r num ${e.pts>0?'up':'dn'}">${sg(e.pts)}</td><td>${isUrl(e.source)?`<a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</td><td class="hide-s"><span class="tag">${esc(pname(e.pillar))}</span></td></tr>`).join('')||'<tr><td colspan="4" class="flat">No events match.</td></tr>';
+  }
+  ['q','pf','sf'].forEach(i=>$(i).addEventListener('input',tape));tape();
+  const neg=EV.filter(e=>e.pts<0).length;
+  $('tapesub').textContent=`${EV.length} scored events since 2017 — ${EV.length-neg} gains, ${neg} setbacks. Newest first.`;
+  $('rubric').innerHTML=Object.entries(M.rubric).map(([k,v])=>`<li><span class="num">${esc(k)}</span> — ${esc(v)}</li>`).join('');
+  $('foot').textContent=`Last checked ${M.last_checked}${M.last_note?' — '+M.last_note:''}. Sources: company press releases, SEC filings, FCC and other regulator records, and established news outlets. Not investment advice; scores are judgment calls.`;
+}
+}
+</script>
+</body>
+</html>
