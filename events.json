@@ -38,7 +38,7 @@
    "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
    "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
   },
-  "last_note": "No qualifying news; BlueBirds 14-16 still awaiting a confirmed launch date"
+  "last_note": "BlueBird 17 shipped; BB18-19 complete, production through #53"
  },
  "events": [
   {
@@ -896,6 +896,14 @@
    "title": "Vodafone and AST activate Earth-space station at Málaga Satellite Centre; 700 MHz test authorization in Spain",
    "source": "https://iot-now.com/2026/11/25/159514-vodafone-ast-spacemobile-earth-space-station-malaga",
    "approx": false
+  },
+  {
+   "date": "2026-11-30",
+   "pillar": "C",
+   "pts": 1,
+   "title": "BlueBird 17 ships to Cape Canaveral; BB18-19 complete, production underway through satellite 53",
+   "source": "",
+   "approx": true
   }
  ]
 }
