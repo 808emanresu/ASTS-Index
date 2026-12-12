@@ -2,7 +2,7 @@
  "meta": {
   "base": 10,
   "start": "2017-05-01",
-  "last_checked": "2026-12-11",
+  "last_checked": "2026-12-12",
   "pillars": {
    "T": [
     "Technology",
@@ -38,7 +38,7 @@
    "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
    "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
   },
-  "last_note": "No qualifying news"
+  "last_note": "AT&T and AST demo live voice+data satellite-terrestrial handoff; 7 US gateways integrated"
  },
  "events": [
   {
@@ -911,6 +911,14 @@
    "pts": 2,
    "title": "Falcon 9 launch of BlueBirds 14-16 scheduled for Dec 30, 2026",
    "source": "https://www.advanced-television.com/2026/12/01/dec-30th-for-ast-spacemobile-launch/",
+   "approx": false
+  },
+  {
+   "date": "2026-12-11",
+   "pillar": "T",
+   "pts": 3,
+   "title": "AT&T and AST hand off live voice calls and data between BlueBirds and AT&T network on stock phones",
+   "source": "https://finance.yahoo.com/technology/articles/ast-spacemobile-t-advance-u-171500658.html",
    "approx": false
   }
  ]
