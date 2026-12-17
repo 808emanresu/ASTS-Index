@@ -2,7 +2,7 @@
  "meta": {
   "base": 10,
   "start": "2017-05-01",
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "pillars": {
    "T": [
     "Technology",
@@ -38,7 +38,7 @@
    "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
    "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
   },
-  "last_note": "No qualifying news"
+  "last_note": "FirstNet satellite-terrestrial handoff milestone with AT&T"
  },
  "events": [
   {
@@ -919,6 +919,14 @@
    "pts": 3,
    "title": "AT&T and AST hand off live voice calls and data between BlueBirds and AT&T network on stock phones",
    "source": "https://finance.yahoo.com/technology/articles/ast-spacemobile-t-advance-u-171500658.html",
+   "approx": false
+  },
+  {
+   "date": "2026-12-16",
+   "pillar": "T",
+   "pts": 1,
+   "title": "AT&T and AST complete live voice/data handoffs between FirstNet and BlueBirds on stock phones",
+   "source": "https://investingnews.com/ast-spacemobile-and-firstnet-r-built-with-att-advance-public-safety-service-readiness-with-seamless-voice-and-data-handoff-integration/",
    "approx": false
   }
  ]
