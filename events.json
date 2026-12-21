@@ -38,7 +38,7 @@
    "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
    "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
   },
-  "last_note": "No qualifying news"
+  "last_note": "Carrier JV (AT&T, T-Mobile, Verizon) selects AST as first D2D partner"
  },
  "events": [
   {
@@ -927,6 +927,14 @@
    "pts": 1,
    "title": "AT&T and AST complete live voice/data handoffs between FirstNet and BlueBirds on stock phones",
    "source": "https://investingnews.com/ast-spacemobile-and-firstnet-r-built-with-att-advance-public-safety-service-readiness-with-seamless-voice-and-data-handoff-integration/",
+   "approx": false
+  },
+  {
+   "date": "2026-12-21",
+   "pillar": "M",
+   "pts": 4,
+   "title": "AT&T/T-Mobile/Verizon D2D joint venture picks AST as first satellite partner (agreement in principle)",
+   "source": "https://www.t-mobile.com/news/business/att-t-mobile-and-verizon-jv-selects-ast-spacemobile",
    "approx": false
   }
  ]
