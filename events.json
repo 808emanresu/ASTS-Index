@@ -2,7 +2,7 @@
  "meta": {
   "base": 10,
   "start": "2017-05-01",
-  "last_checked": "2026-12-23",
+  "last_checked": "2026-12-24",
   "pillars": {
    "T": [
     "Technology",
@@ -38,7 +38,7 @@
    "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
    "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
   },
-  "last_note": "No qualifying news"
+  "last_note": "New Glenn flight carrying BlueBirds slips to NET Mar 8, 2027"
  },
  "events": [
   {
@@ -935,6 +935,14 @@
    "pts": 4,
    "title": "AT&T/T-Mobile/Verizon D2D joint venture picks AST as first satellite partner (agreement in principle)",
    "source": "https://www.t-mobile.com/news/business/att-t-mobile-and-verizon-jv-selects-ast-spacemobile",
+   "approx": false
+  },
+  {
+   "date": "2026-12-21",
+   "pillar": "C",
+   "pts": -3,
+   "title": "New Glenn return slips: flight #05, slated for BlueBirds, now no earlier than Mar 8, 2027",
+   "source": "https://www.advanced-television.com/2026/12/21/blue-origins-catastrophic-delay/",
    "approx": false
   }
  ]
