@@ -2,7 +2,7 @@
  "meta": {
   "base": 10,
   "start": "2017-05-01",
-  "last_checked": "2026-12-28",
+  "last_checked": "2026-12-29",
   "pillars": {
    "T": [
     "Technology",
@@ -38,7 +38,7 @@
    "-6 to -8": "material setback: target moved a quarter or more, major competitor spectrum or service win, launch held for weeks, large share sale or ATM, convertible notes ~$750M+",
    "-10 to -20": "failure: satellite lost or failed to unfold, launch failure, regulatory denial, financing pulled, key partner exits"
   },
-  "last_note": "No qualifying news"
+  "last_note": "BlueBirds 14-16 launch slips from Dec 30 to NET Q1 2027"
  },
  "events": [
   {
@@ -951,6 +951,14 @@
    "pts": 2,
    "title": "AST tells FCC it is starting D2D operations in Spain with Vodafone on 700 MHz; all Spanish authorizations obtained",
    "source": "https://www.advanced-television.com/2026/12/23/ast-spacemobile-opens-up-satellite-connectivity-for-spain/",
+   "approx": false
+  },
+  {
+   "date": "2026-12-26",
+   "pillar": "C",
+   "pts": -3,
+   "title": "BlueBirds 14-16 Falcon 9 launch slips from Dec 30 to NET Q1 2027 on launch schedules; no new date set",
+   "source": "https://nextspaceflight.com/launches/details/8242/",
    "approx": false
   }
  ]
